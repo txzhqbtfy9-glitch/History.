@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>역사와 환경: 과거로부터 배우는 생태의 길</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#3a7b52;
+      --accent2:#6fa87c;
+      --panel:#ffffff;
+      --muted:#555;
+      --bg:#f2f8f4;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;scroll-behavior:smooth}
+    body{margin:0;font-family:'Nanum Gothic',sans-serif;background:var(--bg);color:#222;line-height:1.6}
+    header{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;padding:0 20px;z-index:50}
+    header nav a{color:#fff;text-decoration:none;margin-left:16px;font-weight:600;font-size:14px}
+    main{margin-top:64px}
+    section.full{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:60px 20px;}
+    .container{width:100%;max-width:var(--max-width);}
+    .card{background:var(--panel);padding:28px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,0.05);}
+    h2.section-title{color:var(--accent);margin-top:0}
+    p.muted{color:var(--muted)}
+    ul{line-height:1.7}
+    .hero{background:linear-gradient(180deg,rgba(75,139,106,0.1),rgba(255,255,255,0.6));border-radius:18px;
+      padding:48px;display:flex;flex-direction:column;align-items:flex-start;
+      box-shadow:0 10px 30px rgba(0,0,0,0.05);}
+    .hero h1{font-family:'Playfair Display';color:var(--accent);margin-bottom:10px;font-size:40px}
+    .hero p{max-width:700px;color:var(--muted)}
+    .btn{padding:10px 16px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+    .btn.primary{background:var(--accent);color:#fff}
+    .timeline{display:flex;flex-direction:column;gap:16px;margin-top:20px}
+    .timeline-item{background:#fff;border-left:6px solid var(--accent2);padding:12px 16px;border-radius:10px}
+    .timeline-item .year{font-weight:800;color:var(--accent2);margin-bottom:6px}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+    .person{background:#fff;border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .2s}
+    .person:hover{transform:translateY(-5px)}
+    .person img{width:100%;height:140px;object-fit:cover}
+    .person h4{text-align:center;margin:8px 0 4px}
+    .person p{text-align:center;color:var(--muted);margin:0 0 8px;font-size:13px}
+    .modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,0.6);z-index:200}
+    .modal.open{display:grid}
+    .modal-content{background:#fff;border-radius:12px;padding:20px;max-width:600px;width:90%}
+    .quiz{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+    .choice{padding:10px;border:1px solid #ccc;border-radius:8px;cursor:pointer}
+    .choice.correct{background:#e4f8e4;border-color:#3c8f55}
+    .choice.wrong{background:#fbeaea;border-color:#d24b4b}
+    .pledge{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+    input[type="text"]{padding:10px;border-radius:8px;border:1px solid #ccc}
+    footer{text-align:center;padding:24px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">역사와 생태의 만남</div>
+    <nav>
+      <a href="#problem">문제 의식</a>
+      <a href="#idea">핵심 아이디어</a>
+      <a href="#implement">구현 내용</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 메인 소개 -->
+    <section class="full" id="home">
+      <div class="container hero">
+        <h1>역사로 배우는 환경의 지혜</h1>
+        <p>인류의 역사 속에는 자연과의 관계가 늘 함께 존재했습니다. 과거의 선택이 지금의 환경을 만들었다면, 오늘의 선택은 미래를 바꿉니다.</p>
+        <div style="margin-top:16px;">
+          <a class="btn primary" href="#problem">문제 의식 보기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 문제 의식 -->
+    <section class="full" id="problem">
+      <div class="container card">
+        <h2 class="section-title">1) 문제 의식</h2>
+        <p class="muted">역사 속 환경 파괴와 생태 위기는 반복되어 왔습니다. 하지만 우리는 여전히 그 교훈을 충분히 활용하지 못하고 있습니다.</p>
+        <ul>
+          <li>산림 남벌, 산업화, 기후 변화 등은 과거에도 존재한 문제입니다.</li>
+          <li>역사적 시각에서 현재의 환경 문제를 바라보는 시도가 부족합니다.</li>
+          <li>환경 교육이 과학 중심으로만 이뤄져 통합적 사고가 어렵습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 핵심 아이디어 -->
+    <section class="full" id="idea">
+      <div class="container card">
+        <h2 class="section-title">2) 핵심 아이디어</h2>
+        <p class="muted">역사를 통해 생태와 환경 문제를 함께 배우는 “역사-환경 통합 학습 플랫폼”을 제안합니다.</p>
+        <ul>
+          <li>시대별 환경 위기 사례를 타임라인으로 시각화</li>
+          <li>역사 속 환경 사상가·운동가를 인물 갤러리로 소개</li>
+          <li>퀴즈로 학습을 강화하고, 실천 다짐을 통해 참여형 학습 구현</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 구현 내용 -->
+    <section class="full" id="implement">
+      <div class="container card">
+        <h2 class="section-title">3) 웹페이지에서 구현한 내용</h2>
+        <p>타임라인, 인물 갤러리, 퀴즈, 그리고 환경 실천 다짐 기능을 통해 역사를 통해 배우는 환경학습을 제공합니다.</p>
+
+        <!-- 타임라인 -->
+        <h3>① 시대별 환경 사건 타임라인</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="year">18세기</div>
+            <div class="desc">산업혁명 — 급격한 공장 증가로 대기오염 심화</div>
+          </div>
+          <div class="timeline-item">
+            <div class="year">1930년대</div>
+            <div class="desc">더스트볼(Dust Bowl) — 과잉 경작으로 미국 중서부 대가뭄 발생</div>
+          </div>
+          <div class="timeline-item">
+            <div class="year">1950년대</div>
+            <div class="desc">미나마타병 — 일본 수은 오염으로 인한 환경 재앙</div>
+          </div>
+          <div class="timeline-item">
+            <div class="year">2020년대</div>
+            <div class="desc">기후 변화 — 전 지구적 온난화로 인한 생태계 위기</div>
+          </div>
+        </div>
+
+        <!-- 인물 갤러리 -->
+        <h3 style="margin-top:40px;">② 역사 속 환경 인물 갤러리</h3>
+        <div class="gallery">
+          <div class="person" data-name="장영실" data-desc="과학기술을 활용해 천문과 자연을 연구했던 인물로, 인간과 자연의 조화를 중시했습니다.">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Jang_Young-sil.jpg" alt="장영실">
+            <h4>장영실</h4>
+            <p>조선 과학자</p>
+          </div>
+          <div class="person" data-name="레이첼 카슨" data-desc="『침묵의 봄』 저자로, 환경운동의 시초를 열어 생태 의식을 일깨운 인물입니다.">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/Rachel-Carson.jpg" alt="레이첼 카슨">
+            <h4>레이첼 카슨</h4>
+            <p>환경운동가</p>
+          </div>
+          <div class="person" data-name="윤선도" data-desc="자연과 벗하며 시를 통해 인간과 자연의 조화로운 관계를 표현한 조선의 시인입니다.">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/35/Yun_Seon-do.jpg" alt="윤선도">
+            <h4>윤선도</h4>
+            <p>자연주의 시인</p>
+          </div>
+        </div>
+
+        <!-- 퀴즈 -->
+        <h3 style="margin-top:40px;">③ 환경과 역사 퀴즈</h3>
+        <div class="quiz">
+          <div class="q">1. 『침묵의 봄』을 써서 환경운동의 시작을 알린 인물은?</div>
+          <div class="choice" data-answer="레이첼 카슨">레이첼 카슨</div>
+          <div class="choice">안중근</div>
+          <div class="choice">세종대왕</div>
+        </div>
+
+        <!-- 실천 다짐 -->
+        <h3 style="margin-top:40px;">④ 나의 환경 실천 다짐</h3>
+        <div class="pledge">
+          <input type="text" id="pledgeInput" placeholder="예: 일회용 컵 대신 텀블러 사용하기">
+          <button class="btn primary" onclick="submitPledge()">다짐 등록</button>
+          <p id="pledgeResult" style="color:var(--accent);font-weight:700;"></p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2025 역사·환경 통합 웹페이지 | 과거에서 미래를 배우다</footer>
+
+  <div class="modal" id="personModal">
+    <div class="modal-content">
+      <h3 id="modalName"></h3>
+      <p id="modalDesc"></p>
+      <button class="btn primary" onclick="closeModal()">닫기</button>
+    </div>
+  </div>
+
+  <script>
+    // 인물 모달
+    const people=document.querySelectorAll('.person');
+    const modal=document.getElementById('personModal');
+    const modalName=document.getElementById('modalName');
+    const modalDesc=document.getElementById('modalDesc');
+    people.forEach(p=>{
+      p.addEventListener('click',()=>{
+        modal.classList.add('open');
+        modalName.textContent=p.dataset.name;
+        modalDesc.textContent=p.dataset.desc;
+      });
+    });
+    function closeModal(){modal.classList.remove('open');}
+
+    // 퀴즈
+    const choices=document.querySelectorAll('.choice');
+    choices.forEach(c=>{
+      c.addEventListener('click',()=>{
+        choices.forEach(x=>x.classList.remove('correct','wrong'));
+        if(c.dataset.answer==="레이첼 카슨"){c.classList.add('correct');}
+        else{c.classList.add('wrong');}
+      });
+    });
+
+    // 다짐 기능
+    function submitPledge(){
+      const input=document.getElementById('pledgeInput');
+      const result=document.getElementById('pledgeResult');
+      if(input.value.trim()===""){result.textContent="다짐을 입력해주세요!";}
+      else{result.textContent="✅ 등록 완료: "+input.value;}
+      input.value="";
+    }
+  </script>
+</body>
+</html>
